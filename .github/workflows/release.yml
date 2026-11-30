@@ -48,6 +48,11 @@ jobs:
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
           fetch-depth: 0
+          # Check out the tag that triggered the release, not the default branch
+          # HEAD. On a workflow_run event the checkout defaults to the default
+          # branch tip; if main has advanced past the tag, GoReleaser aborts with
+          # "git tag <v> was not made against commit <HEAD>".
+          ref: ${{ github.event.workflow_run.head_branch }}
 
       - name: Fetch Git tags
         run: git fetch --force --tags
